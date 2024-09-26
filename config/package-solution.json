@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "paths": {
-    "zippedPackage": "solution/basic-sp-webpart.sppkg"
+    "zippedPackage": "solution/group-mgmt.sppkg"
   },
   "solution": {
     "developer": {
@@ -11,34 +11,24 @@
       "termsOfUseUrl": "",
       "websiteUrl": "https://kbrcorp.sharepoint.com"
     },
-    "features": [
-      {
-        "description": "Basic SP Webpart",
-        "id": "18bb2a9f-6caa-4b80-89e4-c71d09766721",
-        "title": "basic-sp-webpart Feature",
-        "version": "1.0.0.0"
-      }
-    ],
-    "id": "0543c8b0-b902-4881-bd97-4e975876165b",
+    "features": [],
+    "id": "16ef8ff4-0495-429b-9b3d-0a2c06009aad",
     "includeClientSideAssets": true,
     "isDomainIsolated": false,
     "metadata": {
       "categories": [],
       "longDescription": {
-        "default": "Basic SP Webpart description"
+        "default": "Manage SharePoint groups using an intuitive interface."
       },
-      "screenshotPaths": [
-        "../assets/FQzNLB4XwAIFMRh.jpg",
-        "../assets/FQzO9YjWUAgFlrU.jpg"
-      ],
+      "screenshotPaths": [],
       "shortDescription": {
-        "default": "Basic SP Webpart description"
+        "default": "Manage SharePoint groups using an intuitive interface."
       },
       "videoUrl": ""
     },
-    "name": "basic-sp-webpart",
+    "name": "group-mgmt",
     "skipFeatureDeployment": true,
-    "title": "Basic SP Webpart",
+    "title": "Group Mgmt",
     "version": "1.0.0.0",
     "webApiPermissionRequests": [
       {

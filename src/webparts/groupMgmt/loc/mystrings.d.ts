@@ -1,4 +1,4 @@
-declare interface IBasicSpWebpartStrings {
+declare interface IGroupMgmtStrings {
   PropertyPaneDescription: string;
   BasicGroupName: string;
   DescriptionFieldLabel: string;
@@ -8,7 +8,7 @@ declare interface IBasicSpWebpartStrings {
   AppTeamsTabEnvironment: string;
 }
 
-declare module 'BasicSpWebpartStrings' {
-  const strings: IBasicSpWebpartStrings;
+declare module 'GroupMgmtStrings' {
+  const strings: IGroupMgmtStrings;
   export = strings;
 }

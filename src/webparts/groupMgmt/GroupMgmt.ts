@@ -12,9 +12,9 @@ export enum AppMode {
   SharePoint, SharePointLocal, Teams, TeamsLocal, Office, OfficeLocal, Outlook, OutlookLocal
 }
 
-export default class BasicSpWebpart extends BaseClientSideWebPart<{}>
+export default class GroupMgmt extends BaseClientSideWebPart<{}>
 {
-  static displayName = "BasicSpWebpart";
+  static displayName = "GroupMgmt";
   private _isDarkTheme: boolean = false;
   private _appMode: AppMode = AppMode.SharePoint;
   private _theme: Theme = webLightTheme;

@@ -1,8 +1,8 @@
 {
-  "name": "basic-sp-webpart",
+  "name": "group-mgmt",
   "version": "1.0.0.0",
-  "description": "Basic SP Webpart description",
-  "main": "./src/webparts/basicSpWebpart/BasicSpWebpart.ts",
+  "description": "Manage SharePoint groups using an intuitive interface.",
+  "main": "./src/webparts/groupMgmt/GroupMgmt.ts",
   "directories": {
     "lib": "lib"
   },

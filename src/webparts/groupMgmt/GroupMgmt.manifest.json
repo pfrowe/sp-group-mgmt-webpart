@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
   "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
-  "alias": "BasicSpWebpart",
+  "alias": "GroupMgmt",
   "componentType": "WebPart",
   "version": "*",
   "manifestVersion": 2,
@@ -20,10 +20,10 @@
         "default": "Other"
       },
       "title": {
-        "default": "KBR MIS Basic SP Webpart"
+        "default": "Group Mgmt"
       },
       "description": {
-        "default": "KBR MIS - Basic SP Webpart"
+        "default": "Manage SharePoint groups using an intuitive interface."
       },
       "officeFabricIconFontName": "Page",
       "properties": {}
