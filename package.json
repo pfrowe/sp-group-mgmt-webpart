@@ -1,0 +1,51 @@
+{
+  "name": "basic-sp-webpart",
+  "version": "1.0.0.0",
+  "description": "Basic SP Webpart description",
+  "main": "./src/webparts/basicSpWebpart/BasicSpWebpart.ts",
+  "directories": {
+    "lib": "lib"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "^9.44.1",
+    "@fluentui/react-migration-v8-v9": "^9.4.43",
+    "@microsoft/sp-component-base": "1.18.2",
+    "@microsoft/sp-core-library": "1.18.2",
+    "@microsoft/sp-lodash-subset": "1.18.2",
+    "@microsoft/sp-office-ui-fabric-core": "1.18.2",
+    "@microsoft/sp-property-pane": "1.18.2",
+    "@microsoft/sp-webpart-base": "1.18.2",
+    "@pnp/sp": "^4.5.0",
+    "react": "17.0.1",
+    "react-dom": "17.0.1",
+    "tslib": "2.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/plugin-transform-runtime": "^7.25.4",
+    "@babel/preset-env": "^7.25.4",
+    "@babel/preset-react": "^7.24.7",
+    "@microsoft/eslint-config-spfx": "1.18.2",
+    "@microsoft/eslint-plugin-spfx": "1.18.2",
+    "@microsoft/rush-stack-compiler-4.7": "0.1.0",
+    "@microsoft/sp-build-web": "1.18.2",
+    "@microsoft/sp-module-interfaces": "1.18.2",
+    "@rushstack/eslint-config": "^2.6.2",
+    "@types/react": "17.0.45",
+    "@types/react-dom": "17.0.17",
+    "@types/webpack-env": "~1.15.2",
+    "ajv": "^6.12.5",
+    "babel": "^6.23.0",
+    "babel-loader": "^8.4.1",
+    "eslint": "8.7.0",
+    "eslint-plugin-react-hooks": "4.3.0",
+    "file-loader": "^6.2.0",
+    "gulp": "4.0.2",
+    "typescript": "^5.6.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Paul Rowe",
+  "license": "ISC"
+}

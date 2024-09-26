@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "paths": {
+    "zippedPackage": "solution/basic-sp-webpart.sppkg"
+  },
+  "solution": {
+    "developer": {
+      "mpnId": "Undefined-1.0.0",
+      "name": "Paul Rowe",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "websiteUrl": "https://kbrcorp.sharepoint.com"
+    },
+    "features": [
+      {
+        "description": "Basic SP Webpart",
+        "id": "18bb2a9f-6caa-4b80-89e4-c71d09766721",
+        "title": "basic-sp-webpart Feature",
+        "version": "1.0.0.0"
+      }
+    ],
+    "id": "0543c8b0-b902-4881-bd97-4e975876165b",
+    "includeClientSideAssets": true,
+    "isDomainIsolated": false,
+    "metadata": {
+      "categories": [],
+      "longDescription": {
+        "default": "Basic SP Webpart description"
+      },
+      "screenshotPaths": [
+        "../assets/FQzNLB4XwAIFMRh.jpg",
+        "../assets/FQzO9YjWUAgFlrU.jpg"
+      ],
+      "shortDescription": {
+        "default": "Basic SP Webpart description"
+      },
+      "videoUrl": ""
+    },
+    "name": "basic-sp-webpart",
+    "skipFeatureDeployment": true,
+    "title": "Basic SP Webpart",
+    "version": "1.0.0.0",
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read.All"
+      }
+    ]
+  }
+}
