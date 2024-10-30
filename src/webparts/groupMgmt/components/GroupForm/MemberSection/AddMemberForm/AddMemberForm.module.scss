@@ -1,0 +1,18 @@
+.buttonIcon {
+  margin-right: 1em;
+}
+
+.buttons {
+  display: flex;
+  flex-basis: 2.5em;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding-top: 1em;
+}
+
+.form {
+  display: flex;
+  flex-basis: calc(55% - 1em);
+  flex-direction: column;
+  justify-content: center;
+}

@@ -232,7 +232,7 @@ module.exports = {
           {
             "allowExpressions": true,
             "allowTypedFunctionExpressions": true,
-            "allowHigherOrderFunctions": false
+            "allowHigherOrderFunctions": true
           }
         ],
         // STANDARDIZED BY:   @typescript-eslint\eslint-plugin\dist\configs\recommended.json

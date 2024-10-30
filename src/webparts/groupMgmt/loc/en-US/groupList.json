@@ -1,0 +1,9 @@
+{
+  "columns": {
+    "Id": "ID",
+    "Title": "Group Name"
+  },
+  "placeholder": {
+    "search": "Search by group name"
+  }
+}

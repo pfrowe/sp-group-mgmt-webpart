@@ -11,8 +11,5 @@
       ]
     }
   },
-  "externals": {},
-  "localizedResources": {
-    "GroupMgmtStrings": "lib/webparts/groupMgmt/loc/{locale}.js"
-  }
+  "externals": {}
 }

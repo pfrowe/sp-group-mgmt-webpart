@@ -1,0 +1,17 @@
+{
+  "descriptions": {
+    "permissions": "このページでできることは何ですか?"
+  },
+  "groups": {
+    "permissions": "権限"
+  },
+  "labels": {
+    "permissions": {
+      "addMember": "グループにメンバーを追加",
+      "createGroup": "グループを作成",
+      "deleteGroup": "グループを削除",
+      "removeMember": "グループからメンバーを削除",
+      "updateGroup": "グループを更新"
+    }
+  }
+}

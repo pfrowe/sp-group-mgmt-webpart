@@ -1,0 +1,17 @@
+{
+  "descriptions": {
+    "permissions": "What actions can be performed on this page?"
+  },
+  "groups": {
+    "permissions": "Permissions"
+  },
+  "labels": {
+    "permissions": {
+      "addMember": "Add member to group",
+      "createGroup": "Create new groups",
+      "deleteGroup": "Delete groups",
+      "removeMember": "Remove member from group",
+      "updateGroup": "Update group metadata"
+    }
+  }
+}

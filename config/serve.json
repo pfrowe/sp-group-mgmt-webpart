@@ -2,5 +2,5 @@
   "$schema": "https://developer.microsoft.com/json-schemas/core-build/serve.schema.json",
   "port": 4321,
   "https": true,
-  "initialPage": "https://kbrcorp.sharepoint.com/_layouts/workbench.aspx"
+  "initialPage": "https://kbrcorp.sharepoint.com/sites/gs-us-s-ext-GEMS/_layouts/workbench.aspx"
 }

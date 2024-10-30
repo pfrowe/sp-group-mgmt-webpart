@@ -1,0 +1,54 @@
+{
+  "buttons": {
+    "cancel": "Undo Changes",
+    "create": "New Group",
+    "delete": "Delete Group",
+    "save": "Save Changes"
+  },
+  "choicesEditMembership": {
+    "false": "Owner",
+    "true": "Members of this group"
+  },
+  "choicesViewMembership": {
+    "false": "Everyone",
+    "true": "Members of this group"
+  },
+  "choicesYesNo": {
+    "false": "No",
+    "true": "Yes"
+  },
+  "confirm": {
+    "delete": {
+      "cancel": "Cancel",
+      "confirm": "Delete Group",
+      "prompt": "Are you sure you want to delete the {{name}} group?"
+    }
+  },
+  "error": {
+    "missingAutoAccept": "Specify whether requests to join or leave are automatically accepted.",
+    "missingEditMembership": "Identify who is allowed to edit group membership.",
+    "missingJoinLeave": "Specify whether people can request to join or leave the group.",
+    "missingOwnerTitle": "Specify an owner for the group.",
+    "missingTitle": "Provide a title for the group.",
+    "missingViewMembership": "Specify the visibility of the group membership."
+  },
+  "label": {
+    "AllowMembersEditMembership": "Who can edit membership of this group?",
+    "AllowRequestToJoinLeave": "Allow requests to join/leave the group?",
+    "AutoAcceptRequestToJoinLeave": "Auto-accept requests to join/leave the group?",
+    "Description": "Description",
+    "OnlyAllowMembersViewMembership": "Who can view membership of this group?",
+    "OwnerTitle": "Owner",
+    "peoplePicker": {
+      "input": "Search...",
+      "noResults": "No result found",
+      "selected": "selected"
+    },
+    "RequestToJoinLeaveEmailSetting": "What email address should receive membership requests?",
+    "Title": "Title"
+  },
+  "placeholder": "Select a group on the left to view its information here.",
+  "title": {
+    "newGroup": "[New Group]"
+  }
+}

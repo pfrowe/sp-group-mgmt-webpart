@@ -208,6 +208,7 @@ gulp.task("rename-webpart", function ()
           {
             ...manifestJson.preconfiguredEntries[0],
             description: { default: newValues.description },
+            officeFabricIconFontName: newValues.iconName,
             title: { default: newValues.title }
           }
         ]

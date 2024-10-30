@@ -1,0 +1,56 @@
+:global {
+  .fui-DataGridSelectionCell {
+    display: none;
+  }
+}
+
+.container {
+  display: flex;
+  flex-basis: 30%;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+
+.datagrid {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.datagridBody {
+  overflow: hidden auto;
+}
+
+.datagridHeader {
+  font-weight: var(--fontWeightBold);
+  position: sticky;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.fullWidth input {
+  width: calc(100% - 1em);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.search label {
+  border-bottom: 1px solid var(--colorNeutralForeground1);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  gap: 0;
+}
+
+.search input {
+  border: none;
+}
+
+.selected {
+  background-color: var(--colorBrandBackground);
+}

@@ -1,0 +1,19 @@
+
+.error {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.icon {
+  display: inline-block;
+  margin-right: 1em;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.success {
+  color: var(--colorStatusSuccessForeground1);
+}

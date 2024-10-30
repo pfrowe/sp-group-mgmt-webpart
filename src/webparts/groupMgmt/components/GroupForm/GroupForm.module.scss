@@ -1,0 +1,45 @@
+.alignCenter {
+  text-align: center;
+}
+
+.buttonIcon {
+  margin-right: 1em;
+}
+
+.buttons {
+  display: flex;
+  flex-basis: 2.5em;
+  flex-direction: row;
+  gap: 1em;
+  justify-content: flex-end;
+  padding-bottom: 0.5em;
+  padding-right: 1em;
+  padding-top: 1em;
+}
+
+.container {
+  display: flex;
+  flex: 1 1 auto;
+  flex-basis: 70%;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.delete {
+  background-color: var(--colorPaletteRedBackground2);
+  margin-right: 1em;
+}
+
+.form {
+  justify-content: flex-start;
+}
+
+.placeholder {
+  justify-content: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}

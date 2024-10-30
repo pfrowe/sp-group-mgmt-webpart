@@ -1,0 +1,23 @@
+{
+  "buttons": {
+    "add": "Add Members",
+    "remove": "Remove Member",
+    "restore": "Restore Member"
+  },
+  "columns": {
+    "fullName": "Member Name"
+  },
+  "labels": {
+    "Email": "Email Address",
+    "LoginName": "Login Name",
+    "New": "New Members",
+    "Search": "Search Members",
+    "Title": "Member Name"
+  },
+  "rows": {
+    "created": "Member pending entry",
+    "deleted": "Member pending removal",
+    "read": "Existing member",
+    "selected": "Selected member"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "buttons": {
+    "add": "メンバーを追加",
+    "remove": "メンバーを削除",
+    "restore": "メンバーを復元"
+  },
+  "columns": {
+    "fullName": "メンバーの名前"
+  },
+  "labels": {
+    "Email": "メールアドレス",
+    "LoginName": "ユーザー名",
+    "New": "新メンバー",
+    "Search": "メンバーを検索",
+    "Title": "メンバーの名前"
+  },
+  "rows": {
+    "created": "追加中のメンバー",
+    "deleted": "削除中のメンバー",
+    "read": "既存のメンバー",
+    "selected": "選択したメンバー"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "buttons": {
+    "cancel": "リセット",
+    "create": "グループを作る",
+    "delete": "グループを消す",
+    "save": "更新を書く"
+  },
+  "choicesEditMembership": {
+    "false": "管理者",
+    "true": "このグループのメンバー"
+  },
+  "choicesViewMembership": {
+    "false": "みんな",
+    "true": "このグループのメンバー"
+  },
+  "choicesYesNo": {
+    "false": "いいえ",
+    "true": "はい"
+  },
+  "confirm": {
+    "delete": {
+      "cancel": "キャンセル",
+      "confirm": "グループを消す",
+      "prompt": "「{{name}}」のグループを消すことを決めるしまいました？"
+    }
+  },
+  "error": {
+    "missingAutoAccept": "参加または登録解除のリクエストを自動的に承認するかしないを特定して。",
+    "missingEditMembership": "グループに人を出し入れできる人を選んで。",
+    "missingJoinLeave": "グループには人々が参加か脱退のリクエストをできるかできないを選んで。",
+    "missingOwnerTitle": "グループの管理者を特定して。",
+    "missingTitle": "グループ名を特定して。",
+    "missingViewMembership": "このグループの人々を特定できる誰を選んで。"
+  },
+  "label": {
+    "AllowMembersEditMembership": "誰がこのグループから人々を入れることか追い出すことができますか？",
+    "AllowRequestToJoinLeave": "グループには人々が参加か脱退のリクエストをできますか？",
+    "AutoAcceptRequestToJoinLeave": "参加か退会のリクエストを自動的に承認か？",
+    "Description": "説明",
+    "OnlyAllowMembersViewMembership": "誰がこのグループの人々を特定できますか？",
+    "OwnerTitle": "管理者",
+    "peoplePicker": {
+      "input": "検索。。。",
+      "noResults": "結果が見つかりません",
+      "selected": "選択"
+    },
+    "RequestToJoinLeaveEmailSetting": "参加か退会のリクエストを受信メールアドレスは何ですか?",
+    "Title": "グループ名"
+  },
+  "placeholder": "ここに情報を表示するのに左側のグループを選択します。",
+  "title": {
+    "newGroup": "「新しいグループ」"
+  }
+}

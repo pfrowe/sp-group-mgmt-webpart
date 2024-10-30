@@ -1,0 +1,9 @@
+{
+  "language": {
+    "picker": "Pick language"
+  },
+  "theme": {
+    "dark": "Dark theme",
+    "light": "Light theme"
+  }
+}

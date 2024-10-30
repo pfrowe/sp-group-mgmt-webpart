@@ -1,0 +1,97 @@
+.buttonIcon {
+  margin-right: 1em;
+}
+
+.buttons {
+  display: flex;
+  flex-basis: 3em;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding-top: 1em;
+}
+
+.container {
+  display: flex;
+  flex-basis: 30%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1em;
+  padding-left: 1em;
+  padding-right: 1em;
+}
+
+.container > * {
+  min-width: 300px;
+}
+
+.create,
+.delete {
+  position: relative;
+}
+
+.create::after,
+.delete::after {
+  content: " ";
+  height: 100%;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.create::after {
+  background-color: var(--colorPaletteGreenBackground3);
+}
+
+.delete::after {
+  background-color: var(--colorPaletteRedBackground3);
+}
+
+.datagrid {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.datagridBody {
+  max-height: 18em;
+  overflow: hidden auto;
+}
+
+.datagridHeader {
+  font-weight: var(--fontWeightBold);
+  position: sticky;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.fullWidth input {
+  width: calc(100% - 1em);
+}
+
+.memberList {
+  display: flex;
+  flex-basis: 45%;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.search label {
+  border-bottom: 1px solid var(--colorNeutralForeground1);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  gap: 0;
+}
+
+.search input {
+  border: none;
+}

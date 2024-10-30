@@ -1,10 +1,33 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
-  "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
   "alias": "GroupMgmt",
   "componentType": "WebPart",
-  "version": "*",
+  "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
   "manifestVersion": 2,
+  "preconfiguredEntries": [
+    {
+      "description": {
+        "default": "Manage SharePoint groups using an intuitive interface."
+      },
+      "group": {
+        "default": "Other"
+      },
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "officeFabricIconFontName": "WorkforceManagement",
+      "properties": {
+        "permissions": {
+          "addMember": true,
+          "createGroup": true,
+          "deleteGroup": true,
+          "removeMember": true,
+          "updateGroup": true
+        }
+      },
+      "title": {
+        "default": "Group Mgmt"
+      }
+    }
+  ],
   "requiresCustomScript": false,
   "supportedHosts": [
     "SharePointWebPart",
@@ -13,20 +36,5 @@
     "SharePointFullPage"
   ],
   "supportsThemeVariants": true,
-  "preconfiguredEntries": [
-    {
-      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
-      "group": {
-        "default": "Other"
-      },
-      "title": {
-        "default": "Group Mgmt"
-      },
-      "description": {
-        "default": "Manage SharePoint groups using an intuitive interface."
-      },
-      "officeFabricIconFontName": "Page",
-      "properties": {}
-    }
-  ]
+  "version": "*"
 }
