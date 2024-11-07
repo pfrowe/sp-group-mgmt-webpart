@@ -82,7 +82,7 @@ const FormFields = (): React.ReactElement =>
           validationState={errors?.OnlyAllowMembersViewMembership ? "error" : "none"}
         >
           <RadioGroup
-            defaultValue={group.OnlyAllowMembersViewMembership.toString()}
+            defaultValue={group.OnlyAllowMembersViewMembership?.toString?.()}
             layout="vertical"
             name="OnlyAllowMembersViewMembership"
             onChange={onChange_radio("OnlyAllowMembersViewMembership")}
@@ -98,7 +98,7 @@ const FormFields = (): React.ReactElement =>
           validationState={errors?.AllowMembersEditMembership ? "error" : "none"}
         >
           <RadioGroup
-            defaultValue={group.AllowMembersEditMembership.toString()}
+            defaultValue={group.AllowMembersEditMembership?.toString?.()}
             layout="vertical"
             name="AllowMembersEditMembership"
             onChange={onChange_radio("AllowMembersEditMembership")}
@@ -114,7 +114,7 @@ const FormFields = (): React.ReactElement =>
           validationState={errors?.AllowRequestToJoinLeave ? "error" : "none"}
         >
           <RadioGroup
-            defaultValue={group.AllowRequestToJoinLeave.toString()}
+            defaultValue={group.AllowRequestToJoinLeave?.toString?.()}
             layout="vertical"
             name="AllowRequestToJoinLeave"
             onChange={onChange_radio("AllowRequestToJoinLeave")}
@@ -130,7 +130,7 @@ const FormFields = (): React.ReactElement =>
           validationState={errors?.AllowRequestToJoinLeave ? "error" : "none"}
           >
           <RadioGroup
-            defaultValue={group.AutoAcceptRequestToJoinLeave.toString()}
+            defaultValue={group.AutoAcceptRequestToJoinLeave?.toString?.()}
             disabled={group.AllowRequestToJoinLeave === false}
             layout="vertical"
             name="AutoAcceptRequestToJoinLeave"

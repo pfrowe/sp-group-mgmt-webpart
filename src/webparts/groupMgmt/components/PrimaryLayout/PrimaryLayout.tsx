@@ -15,10 +15,11 @@ import { ISiteGroupWithUsers } from "../../helpers/types";
 import { useBoundingRect } from "../../hooks";
 
 import styles from "./PrimaryLayout.module.scss";
+import { PrincipalType } from "@pnp/sp";
 
 const PrimaryLayout = (): React.ReactElement =>
 {
-  const { contextWebpart: { domElement }, sp } = useAppContext();
+  const { contextWebpart: { domElement, pageContext }, sp } = useAppContext();
   const [theme, setTheme] = React.useState<ITheme>({});
   const machine = React.useMemo(() => (createMachine(defMachine)), []);
   const [{ context }, send] = useMachine(machine);
@@ -34,6 +35,29 @@ const PrimaryLayout = (): React.ReactElement =>
   );
   const { height } = useBoundingRect(parentElement ?? domElement);
   const [groupSelected, setGroupSelected] = React.useState<ISiteGroupWithUsers>(null);
+  const onCreate = React.useCallback(
+    (): void =>
+    {
+      const newGroup: ISiteGroupWithUsers = {
+        AllowMembersEditMembership: undefined,
+        AllowRequestToJoinLeave: undefined,
+        AutoAcceptRequestToJoinLeave: undefined,
+        Description: "",
+        Id: 0,
+        IsHiddenInUI: false,
+        LoginName: "",
+        OnlyAllowMembersViewMembership: undefined,
+        OwnerTitle: pageContext.user.displayName,
+        PrincipalType: PrincipalType.SharePointGroup,
+        RequestToJoinLeaveEmailSetting: undefined,
+        Title: "",
+        Users: []
+      };
+      setGroupSelected(newGroup);
+    },
+    [pageContext.user.displayName, setGroupSelected]
+  );
+  const refresh = React.useCallback((): void => (send("RELOAD") && undefined), [send]);
   const refMain = React.useRef<HTMLElement>(null);
   React.useEffect(
     () =>
@@ -57,7 +81,7 @@ const PrimaryLayout = (): React.ReactElement =>
         {context.show.primary
           ? (<section className={styles.container}>
             <GroupList groups={context.data.groups} groupSelected={groupSelected} onSelectGroup={setGroupSelected} />
-            <GroupForm group={groupSelected} />
+            <GroupForm group={groupSelected} onCreate={onCreate} refresh={refresh} />
           </section>)
           : (<></>)
         }

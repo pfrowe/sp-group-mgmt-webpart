@@ -1,4 +1,4 @@
-import { ArrowUndoRegular, DeleteRegular, SaveRegular } from "@fluentui/react-icons";
+import { ArrowUndoRegular, DeleteRegular, PeopleTeamAddRegular, SaveRegular } from "@fluentui/react-icons";
 import { Button, MessageBar, MessageBarGroup } from "@fluentui/react-components";
 import { ISiteUserInfo } from "@pnp/sp/site-users/types";
 import { useMachine } from "@xstate/react";
@@ -17,10 +17,11 @@ import GroupWriter, { IGroupWriterHandle } from "./GroupWriter";
 
 interface IGroupFormProps {
   group?: ISiteGroupWithUsers;
+  onCreate?: () => void;
   refresh?: () => void;
 }
 
-const GroupForm = ({ group, refresh }: IGroupFormProps): React.ReactElement =>
+const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactElement =>
 {
   const { contextWebpart, properties: { permissions }, sp } = AppContext.useAppContext();
   const machine = React.useMemo(() => (createMachine(defMachine)), []);
@@ -103,53 +104,68 @@ const GroupForm = ({ group, refresh }: IGroupFormProps): React.ReactElement =>
     },
     [group, refresh, sp]
   );
-  return context.show.placeholder
-    ? (<section className={[styles.container, styles.placeholder].join(" ")}>
-      <div className={styles.alignCenter}>{t("placeholder")}</div>
-    </section>)
-    : (<section className={[styles.container, styles.form].join(" ")}>
-      <GroupFormContext.Provider value={{ group: editingValue, onChange }}>
-        <FormTitle group={group} />
-        {errorMessages}
-        <section className={styles.stack}>
-          <FormFields key={`formFields--${timestamp}`} />
-          <MemberSection key={`memberSection--${timestamp}`} onChange={onChange} />
-        </section>
-        <div className={styles.buttons}>
-          { permissions.deleteGroup
-            ? (
-              <ConfirmModal
-                labels={{ Cancel: t("confirm.delete.cancel"), OK: t("confirm.delete.confirm") }}
-                onClose={onClose_deleteModal}
-                title={t("buttons.delete")}
-                trigger={
-                  <Button className={styles.delete}>
-                    <DeleteRegular className={styles.buttonIcon} />
-                    {t("buttons.delete")}
+  return (
+    <section className={styles.container}>
+      { permissions.createGroup
+        ? (
+          <div className={styles.buttons}>
+            <Button className={styles.create} onClick={onCreate}>
+              <PeopleTeamAddRegular className={styles.buttonIcon} />
+              {t("buttons.create")}
+            </Button>
+          </div>
+        ) : (<></>)
+      }
+      { context.show.placeholder
+        ? (<section className={[styles.container, styles.placeholder].join(" ")}>
+          <div className={styles.alignCenter}>{t("placeholder")}</div>
+        </section>)
+        : (<section className={[styles.container, styles.form].join(" ")}>
+          <GroupFormContext.Provider value={{ group: editingValue, onChange }}>
+            <FormTitle group={group} />
+            {errorMessages}
+            <section className={styles.stack}>
+              <FormFields key={`formFields--${timestamp}`} />
+              <MemberSection key={`memberSection--${timestamp}`} onChange={onChange} />
+            </section>
+            <div className={styles.buttons}>
+              { permissions.deleteGroup
+                ? (
+                  <ConfirmModal
+                    labels={{ Cancel: t("confirm.delete.cancel"), OK: t("confirm.delete.confirm") }}
+                    onClose={onClose_deleteModal}
+                    title={t("buttons.delete")}
+                    trigger={
+                      <Button className={styles.delete}>
+                        <DeleteRegular className={styles.buttonIcon} />
+                        {t("buttons.delete")}
+                      </Button>
+                    }
+                  >
+                    {t("confirm.delete.prompt", { name: group?.Title })}
+                  </ConfirmModal>
+                ) : (<></>)
+              }
+              { permissions.updateGroup
+                ? (<>
+                  <Button onClick={onClick_undo}>
+                    <ArrowUndoRegular className={styles.buttonIcon} />
+                    {t("buttons.cancel")}
                   </Button>
-                }
-              >
-                {t("confirm.delete.prompt", { name: group?.Title })}
-              </ConfirmModal>
-            ) : (<></>)
-          }
-          { permissions.updateGroup
-            ? (<>
-              <Button onClick={onClick_undo}>
-                <ArrowUndoRegular className={styles.buttonIcon} />
-                {t("buttons.cancel")}
-              </Button>
-              <Button appearance="primary" onClick={onClick_save}>
-                <SaveRegular className={styles.buttonIcon} />
-                {t("buttons.save")}
-              </Button>
-            </>)
-            : (<></>)
-          }
-        </div>
-        <GroupWriter group={editingValue} ref={refWriter} />
-      </GroupFormContext.Provider>
-    </section>);
+                  <Button appearance="primary" onClick={onClick_save}>
+                    <SaveRegular className={styles.buttonIcon} />
+                    {t("buttons.save")}
+                  </Button>
+                </>)
+                : (<></>)
+              }
+            </div>
+            <GroupWriter group={editingValue} ref={refWriter} />
+          </GroupFormContext.Provider>
+        </section>)
+      }
+    </section>
+  );
 };
 GroupForm.displayName = "GroupForm";
 
