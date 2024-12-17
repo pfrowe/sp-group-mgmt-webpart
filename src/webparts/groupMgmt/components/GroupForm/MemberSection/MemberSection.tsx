@@ -7,12 +7,13 @@ import { PersonAddRegular, SearchRegular } from "@fluentui/react-icons";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "rooks";
+import AddMemberForm from "./AddMemberForm";
+import MemberInfo from "./MemberInfo";
 import styles from "./MemberSection.module.scss";
 import { AppContext, GroupFormContext } from "../../../contexts";
-import { IGroupMember, IGroupMemberFlags, IHashmap, ISiteGroupEditable} from "../../../helpers/types";
-import MemberInfo from "./MemberInfo";
-import AddMemberForm from "./AddMemberForm";
-import { IPeoplePickerGroupOrPerson } from "../PeoplePicker";
+import {
+  IGroupMember, IGroupMemberFlags, IHashmap, IPeoplePickerGroupOrPerson, ISiteGroupEditable
+} from "../../../helpers/types";
 
 interface IMemberSectionProps {
   onChange: (newValue: Partial<ISiteGroupEditable>) => void;
@@ -190,7 +191,7 @@ const MemberSection = ({ onChange }: IMemberSectionProps): React.ReactElement =>
             }}
           </DataGridBody>
         </DataGrid>
-        {(selected?.login !== "")
+        {(selected?.login !== "") && permissions.addMember
           ? (
             <div className={styles.buttons}>
               <Button onClick={onClick_addMember}>
