@@ -1,0 +1,22 @@
+.filterEnabled {
+  background-color: var(--semanticInfoBackground);
+  border: 2px solid var(--semanticButtonBorder);
+  border-radius: 0.25em;
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.25em 0.5em;
+  white-space: nowrap;
+}
+
+.filterLabel {
+  display: inline-block;
+  margin-left: 0.5em;
+}
+
+.filterList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  padding-bottom: 0.25em;
+  padding-top: 0.25em;
+}

@@ -1,5 +1,5 @@
 import { SPFI } from "@pnp/sp";
-import { assign, DoneInvokeEvent, MachineConfig } from "xstate";
+import { assign, createMachine, DoneInvokeEvent } from "xstate";
 import { ISiteGroupWithUsers } from "../../helpers/types";
 
 interface IPrimaryLayoutContext {
@@ -17,7 +17,7 @@ type IPrimaryLayoutEvent =
   | { type: "INIT", sp: SPFI }
   | { type: "RELOAD" }
 
-const defMachine: MachineConfig<IPrimaryLayoutContext, any, IPrimaryLayoutEvent> = { // eslint-disable-line @typescript-eslint/no-explicit-any
+const machine = createMachine<IPrimaryLayoutContext, IPrimaryLayoutEvent>({
   context: {
     data: { groups: [] },
     show: { primary: false, spinner: true },
@@ -53,6 +53,6 @@ const defMachine: MachineConfig<IPrimaryLayoutContext, any, IPrimaryLayoutEvent>
       }
     }
   }
-};
+});
 
-export default defMachine;
+export default machine;

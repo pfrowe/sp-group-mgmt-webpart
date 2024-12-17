@@ -1,7 +1,7 @@
 import { SPHttpClient } from "@microsoft/sp-http-base";
 import { WebPartContext } from "@microsoft/sp-webpart-base";
 import { PrincipalSource, PrincipalType } from "@pnp/sp";
-import { IPeoplePickerGroupOrPerson, IPeoplePickerGroupOrPersonWithEntityData } from "../components/GroupForm/PeoplePicker";
+import { IPeoplePickerGroupOrPerson, IPeoplePickerGroupOrPersonWithEntityData } from "./types";
 
 interface ISearchPeopleResponse {
   value: string;

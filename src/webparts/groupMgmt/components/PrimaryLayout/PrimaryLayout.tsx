@@ -1,28 +1,26 @@
 import * as React from "react";
 import { FluentProvider } from "@fluentui/react-components";
+import { PrincipalType } from "@pnp/sp";
 import "@pnp/sp/webs";
 import "@pnp/sp/site-groups/web";
 import { useMachine } from "@xstate/react";
-import { createMachine } from "xstate";
-import defMachine from "./PrimaryLayout.machine";
+import machine from "./PrimaryLayout.machine";
 import GroupList from "../GroupList";
 import GroupForm from "../GroupForm";
 import LanguagePicker from "../LanguagePicker";
 import SolarSystemSpinner from "../SolarSystemSpinner";
-import { default as ThemePicker, ITheme } from "../ThemePicker/ThemePicker";
+import { default as ThemePicker } from "../ThemePicker/ThemePicker";
 import { useAppContext } from "../../contexts/AppContext";
 import { ISiteGroupWithUsers } from "../../helpers/types";
-import { useBoundingRect } from "../../hooks";
+import { useBoundingRect, useGroupFilter } from "../../hooks";
 
 import styles from "./PrimaryLayout.module.scss";
-import { PrincipalType } from "@pnp/sp";
 
 const PrimaryLayout = (): React.ReactElement =>
 {
-  const { contextWebpart: { domElement, pageContext }, sp } = useAppContext();
-  const [theme, setTheme] = React.useState<ITheme>({});
-  const machine = React.useMemo(() => (createMachine(defMachine)), []);
+  const { properties, contextWebpart: { domElement, pageContext }, setTheme, theme, sp } = useAppContext();
   const [{ context }, send] = useMachine(machine);
+  const { isPassing } = useGroupFilter(properties.filters);
   React.useEffect(() => (send({ type: "INIT", sp }) && undefined), [send, sp]);
   const parentElement = React.useMemo(
     (): HTMLElement|null =>
@@ -70,6 +68,10 @@ const PrimaryLayout = (): React.ReactElement =>
     },
     [height, refMain]
   );
+  const groupsFiltered = React.useMemo(
+    () => (context.data.groups.filter(isPassing)),
+    [context.data.groups, isPassing]
+  );
   return (
     <FluentProvider theme={theme}>
       <section className={[styles.main, styles[theme?.name ?? "dark"]].join(" ")} ref={refMain}>
@@ -80,7 +82,7 @@ const PrimaryLayout = (): React.ReactElement =>
         {context.show.spinner ? <SolarSystemSpinner height={height} /> : (<></>)}
         {context.show.primary
           ? (<section className={styles.container}>
-            <GroupList groups={context.data.groups} groupSelected={groupSelected} onSelectGroup={setGroupSelected} />
+            <GroupList groups={groupsFiltered} groupSelected={groupSelected} onSelectGroup={setGroupSelected} />
             <GroupForm group={groupSelected} onCreate={onCreate} refresh={refresh} />
           </section>)
           : (<></>)

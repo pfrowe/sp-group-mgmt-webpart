@@ -1,0 +1,69 @@
+.fieldValue {
+  padding-left: 4em;
+}
+
+.fieldValue + .fieldValue {
+  margin-top: 0.5em;
+}
+
+.fieldValue input[type="text"] {
+  width: 30em;
+}
+
+.filterField {
+  padding: 0.25em;
+}
+
+.filterForm {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1em;
+  padding-right: 1em;
+}
+
+.flexHorizontal {
+  display: flex;
+  flex-direction: row;
+  gap: 1em;
+}
+
+.flexVertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupList {
+  max-height: 50vh;
+  overflow: hidden auto;
+}
+
+.groupListContainer {
+  flex-basis: 24em;
+}
+
+.filterField,
+.groupCell
+{
+  position: relative;
+}
+
+.filterField:before,
+.groupCell:after {
+  content: " ";
+  height: 100%;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.filterField.fail:before,
+.groupCell.fail:after {
+  background-color: var(--colorPaletteRedBackground3);
+}
+
+.filterField.pass:before,
+.groupCell.pass:after {
+  background-color: var(--colorPaletteGreenBackground3);
+}

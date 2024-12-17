@@ -2,13 +2,12 @@ import { Field, Input, InputOnChangeData, Radio, RadioGroup, RadioGroupOnChangeD
 import { useMachine } from "@xstate/react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { createMachine } from "xstate";
+import machine from "./FormFields.machine";
 import styles from "./FormFields.module.scss";
+import PeoplePicker from "../../PeoplePicker";
 import { GroupFormContext } from "../../../contexts";
-import PeoplePicker, { IPeoplePickerGroupOrPerson } from "../PeoplePicker";
 import { useAppContext } from "../../../contexts/AppContext";
-import defMachine from "./FormFields.machine";
-import { ISiteGroupEditable } from "../../../helpers/types";
+import { IPeoplePickerGroupOrPerson, ISiteGroupEditable } from "../../../helpers/types";
 
 type RadioChangeEvent = React.FormEvent<HTMLDivElement>;
 type TextChangeEvent = React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>;
@@ -17,7 +16,6 @@ const FormFields = (): React.ReactElement =>
 {
   const { contextWebpart } = useAppContext();
   const { errors, group, onChange } = React.useContext(GroupFormContext);
-  const machine = React.useMemo(() => (createMachine(defMachine)), []);
   const [{ context: contextMachine }, send] = useMachine(machine);
   const [groupId, setGroupId] = React.useState(-1);
   const { t } = useTranslation("groupForm");

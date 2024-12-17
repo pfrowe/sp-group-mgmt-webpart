@@ -1,8 +1,3 @@
-:root {
-  --color-app-background-dark: rgb(51, 51, 51);
-  --color-app-background-light: rgb(255, 255, 255);
-}
-
 :global {
   /* This rule allows the webpart to extend the full width in the Workbench. */
   #workbenchPageContent, .CanvasComponent.LCS .CanvasZone {
@@ -21,6 +16,8 @@ section.header {
   flex-direction: row;
   gap: 1em;
   justify-content: flex-end;
+  padding-right: 1em;
+  padding-top: 1em;
 }
 
 section.main {
@@ -28,9 +25,9 @@ section.main {
 }
 
 section.dark {
-  background-color: var(--color-app-background-dark);
+  background-color: var(--colorPaletteWhite);
 }
 
 section.light {
-  background-color: var(--color-app-background-light);
+  background-color: var(--colorPaletteWhite);
 }

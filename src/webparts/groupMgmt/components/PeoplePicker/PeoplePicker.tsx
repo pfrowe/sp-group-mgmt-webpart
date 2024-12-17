@@ -7,30 +7,11 @@ import {
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./PeoplePicker.module.scss";
-import { useAppContext } from "../../../contexts/AppContext";
-import searchPeople from "../../../helpers/searchPeople";
-import { IHashmap } from "../../../helpers/types";
+import { useAppContext } from "../../contexts/AppContext";
+import searchPeople from "../../helpers/searchPeople";
+import { IHashmap, IPeoplePickerGroupOrPerson, IPeoplePickerGroupOrPersonWithEntityData } from "../../helpers/types";
 import { useDebounce } from "rooks";
 import { ISiteUserInfo } from "@pnp/sp/site-users";
-
-export interface IPeoplePickerGroupOrPerson {
-  description: string;
-  email?: string;
-  fullName: string;
-  id?: number;
-  imageUrl?: string;
-  initials?: string;
-  jobTitle?: string;
-  login: string;
-}
-
-export interface IPeoplePickerGroupOrPersonWithEntityData extends IPeoplePickerGroupOrPerson {
-  entityData?: {
-    SPGroupID?: string;
-    SPUserID?: string;
-    UserKey?: string;
-  }
-}
 
 export interface IPeoplePickerProps {
   allowDuplicate?: boolean;
@@ -47,7 +28,7 @@ export interface IPeoplePickerProps {
   targetSiteUrl?: string;
 }
 
-const PeoplePicker = (props: IPeoplePickerProps): React.ReactElement =>
+const PeoplePicker = ({ disabled, ...props }: IPeoplePickerProps): React.ReactElement =>
 {
   const defaultProps = React.useMemo(
     (): IPeoplePickerProps => ({
@@ -209,7 +190,7 @@ const PeoplePicker = (props: IPeoplePickerProps): React.ReactElement =>
     },
     [getAvatar]
   );
-  return (<TagPicker onOptionSelect={onOptionSelect} selectedOptions={selectedLogins}>
+  return (<TagPicker disabled={disabled} onOptionSelect={onOptionSelect} selectedOptions={selectedLogins}>
     <TagPickerControl>
       <TagPickerGroup aria-label={t("label.peoplePicker.selected")}>
         {selectedPersonas.map(mapTagOption)}

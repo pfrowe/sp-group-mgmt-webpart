@@ -2,10 +2,27 @@
   "descriptions": {
     "permissions": "What actions can be performed on this page?"
   },
+  "filters": {
+    "closeFilters": "Close",
+    "editFilters": "Edit filters",
+    "noFiltersEnabled": "No filters enabled.",
+    "owner": {
+      "current": "Current user",
+      "currentAndGroups": "Current user and groups",
+      "specific": "Specified users or groups"
+    },
+    "Owner": "Owner value type"
+  },
   "groups": {
+    "filters": "Filters",
     "permissions": "Permissions"
   },
   "labels": {
+    "filterOrHighlight": {
+      "false": "Filtering groups",
+      "true": "Highlighting groups"
+    },
+    "filters": "Group filters",
     "permissions": {
       "addMember": "Add member to group",
       "createGroup": "Create new groups",

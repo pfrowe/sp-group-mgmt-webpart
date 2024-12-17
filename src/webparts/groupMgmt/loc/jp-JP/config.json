@@ -2,10 +2,27 @@
   "descriptions": {
     "permissions": "このページでできることは何ですか?"
   },
+  "filters": {
+    "closeFilters": "閉じる",
+    "editFilters": "フィルターを更新",
+    "noFiltersEnabled": "すべてのグループ",
+    "owner": {
+      "current": "現在のユーザー",
+      "currentAndGroups": "現在のユーザーとグループ",
+      "specific": "指定するユーザーとグループ"
+    },
+    "Owner": "「管理者」タイプ"
+  },
   "groups": {
+    "filters": "フィルター",
     "permissions": "権限"
   },
   "labels": {
+    "filterOrHighlight": {
+      "false": "フィルタリングしている",
+      "true": "強調表示している"
+    },
+    "filters": "グループのフィルター",
     "permissions": {
       "addMember": "グループにメンバーを追加",
       "createGroup": "グループを作成",

@@ -1,8 +1,8 @@
 import { WebPartContext } from "@microsoft/sp-webpart-base";
-import { IPeoplePickerGroupOrPersonWithEntityData } from "../PeoplePicker";
 import { ISiteGroupInfo } from "@pnp/sp/site-groups/types";
-import { assign, DoneInvokeEvent, MachineConfig } from "xstate";
+import { assign, createMachine, DoneInvokeEvent } from "xstate";
 import searchPeople from "../../../helpers/searchPeople";
+import { IPeoplePickerGroupOrPersonWithEntityData } from "../../../helpers/types";
 
 interface IFormFieldsMachineContext {
   context: WebPartContext;
@@ -15,7 +15,7 @@ type IFormFieldsMachineEvent =
   | { type: "INIT", context: WebPartContext }
   | { type: "LOAD", group: ISiteGroupInfo };
 
-const defMachine: MachineConfig<IFormFieldsMachineContext, any, IFormFieldsMachineEvent> = { // eslint-disable-line @typescript-eslint/no-explicit-any
+const machine = createMachine<IFormFieldsMachineContext, IFormFieldsMachineEvent>({
   context: { context: null, owner: null, showFields: false, title: null },
   initial: "waiting",
   on: {
@@ -46,6 +46,6 @@ const defMachine: MachineConfig<IFormFieldsMachineContext, any, IFormFieldsMachi
       }
     }
   }
-};
+});
 
-export default defMachine;
+export default machine;
