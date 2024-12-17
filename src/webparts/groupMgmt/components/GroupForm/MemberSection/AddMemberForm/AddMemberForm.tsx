@@ -1,10 +1,11 @@
 import { Button, Field } from "@fluentui/react-components";
+import { PersonAddRegular } from "@fluentui/react-icons";
 import { PrincipalType } from "@pnp/sp";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import PeoplePicker, { IPeoplePickerGroupOrPerson } from "../../PeoplePicker";
+import PeoplePicker from "../../../PeoplePicker";
+import { IPeoplePickerGroupOrPerson } from "../../../../helpers/types";
 import styles from "./AddMemberForm.module.scss";
-import { PersonAddRegular } from "@fluentui/react-icons";
 
 interface IAddMemberFormProps {
   onAddMembers: (newMembers: IPeoplePickerGroupOrPerson[]) => void;

@@ -7,9 +7,9 @@ import { ISiteGroupInfo } from "@pnp/sp/site-groups/types";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "rooks";
-import styles from "./GroupList.module.scss";
 import { ISiteGroupWithUsers } from "../../helpers/types";
 import { useBoundingRect } from "../../hooks";
+import styles from "./GroupList.module.scss";
 
 interface IGroupListProps {
   groups: ISiteGroupWithUsers[];
