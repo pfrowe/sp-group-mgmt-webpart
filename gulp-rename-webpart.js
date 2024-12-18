@@ -4,8 +4,8 @@ const gulp = require("gulp");
  * Rename the webpart and its root files, assuming that they're still called BasicSpWebpart. This will update
  * `/package.json`, `/config/config.json`, `/config/package-solution.json`,
  * `/src/webparts/basicSpWebpart/BasicSpWebpart.manifest.json`, and `/src/webparts/basicSpWebpart/BasicSpWebpart.ts`,
- * `/src/webparts/basicSpWebpart/loc/mystrings.d.ts`. It
- * will also rename the `basicSpWebpart` folder and any files starting with `BasicSpWebpart`.
+ * `/src/webparts/basicSpWebpart/loc/mystrings.d.ts`. It will also rename the `basicSpWebpart` folder and any files
+ * starting with `BasicSpWebpart`.
  * 
  * This task uses prompts to interact with the user.
  *  1. It asks the user for the new name to use (and its variations).
