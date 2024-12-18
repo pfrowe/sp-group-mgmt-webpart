@@ -3,7 +3,7 @@ import {
   InputOnChangeData, TableCellLayout, TableColumnDefinition, TableColumnSizingOptions
 } from "@fluentui/react-components";
 import { SearchRegular } from "@fluentui/react-icons";
-import { ISiteGroupInfo } from "@pnp/sp/site-groups/types";
+import { ISiteUserInfo } from "@pnp/sp/site-users";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "rooks";
@@ -91,25 +91,30 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
     },
     [searchText]
   );
-  const filterGroup = React.useCallback(
-    ({ Id, Title }: ISiteGroupInfo) =>
+  const groupsFiltered = React.useMemo(
+    () =>
     {
-      let result = false;
-      if (/^\d+$/.test(searchText))
+      const filterText = (text: string): boolean =>(
+        (regexFilter != null)
+          ? regexFilter.test(text)
+          : !!~text.toLocaleLowerCase().indexOf(searchText.toLocaleLowerCase())
+      );
+      const filterByIdTitle = ({ Id, Title }: ISiteGroupWithUsers): boolean =>
+        ((/^\d+$/.test(searchText)) ? (Id === parseInt(searchText)) : filterText(Title));
+      const filterByUsers = ({ Users }: ISiteGroupWithUsers): boolean =>
       {
-        result = Id === parseInt(searchText);
-      }
-      else if (regexFilter != null)
+        const filterByUser = ({ Email, LoginName, Title }: ISiteUserInfo): boolean =>
+          ([Email, LoginName, Title].some(filterText));
+        return Users.some(filterByUser);
+      };
+      let result = groups.filter(filterByIdTitle);
+      if (result.length === 0)
       {
-        result = regexFilter.test(Title);
-      }
-      else
-      {
-        result = !!~Title.toLocaleLowerCase().indexOf(searchText.toLocaleLowerCase());
+        result = groups.filter(filterByUsers);
       }
       return result;
     },
-    [regexFilter, searchText]
+    [groups, regexFilter, searchText]
   );
   const onChange_search = (_: React.ChangeEvent<HTMLInputElement>, data: InputOnChangeData): void =>
     (setSearchTextDebounced(data.value));
@@ -133,7 +138,7 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
         columns={columns}
         columnSizingOptions={columnSizingOptions}
         getRowId={(group) => (group.Id)}
-        items={groups.filter(filterGroup)}
+        items={groupsFiltered}
         ref={refDataGrid}
         resizableColumns={true}
         selectedItems={[groupSelected?.Id]}
