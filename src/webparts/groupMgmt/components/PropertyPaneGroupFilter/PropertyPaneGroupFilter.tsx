@@ -47,7 +47,7 @@ const PropertyPaneGroupFilterHost = (
     [initialData]
   );
   const { t } = useTranslation();
-  const filterNotNull = ([, value]: [PropertyKey, unknown]): boolean => (value != null);
+  const filterNotNull = ([key, value]: [PropertyKey, unknown]): boolean => ((key !== "Owner") && (value != null));
   const mapFilterValue = ([key]: [PropertyKey, unknown]): JSX.Element => (
     <div className={styles.filterEnabled} key={`${properties.key}--${key.toString()}`}>
       <Filter16Filled />

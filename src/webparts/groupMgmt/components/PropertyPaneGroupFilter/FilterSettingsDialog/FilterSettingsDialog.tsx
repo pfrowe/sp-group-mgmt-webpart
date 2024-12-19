@@ -249,7 +249,8 @@ const FilterSettingsDialog = ({ onChange, theme, value }: IFilterSettingsDialogP
                   </div>
                   <div className={styles.fieldValue}>
                     <Dropdown
-                      defaultValue={value.Owner}
+                      defaultSelectedOptions={[value.Owner]}
+                      defaultValue={t(`filters.owner.${value.Owner}`)}
                       disabled={!isEnabled("OwnerTitle")}
                       onActiveOptionChange={onChange_select("Owner")}
                     >
@@ -258,6 +259,7 @@ const FilterSettingsDialog = ({ onChange, theme, value }: IFilterSettingsDialogP
                   </div>
                   <div className={styles.fieldValue}>
                     <PeoplePicker
+                      initialData={value.OwnerTitle}
                       disabled={!isEnabled("OwnerTitle") || (editing.Owner !== "specific")}
                       onChange={onChange_peoplePicker("OwnerTitle")}
                     />
