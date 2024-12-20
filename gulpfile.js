@@ -4,7 +4,6 @@ const build = require("@microsoft/sp-build-web");
 const path = require("path");
 
 build.addSuppression(/Warning - [sass] The local CSS class 'ms-[^']+' is not camelCase and will not be type-safe./);
-build.addSuppression(/export 'default' .+ was not found in /);
 const getTasks = build.rig.getTasks;
 build.configureWebpack.mergeConfig({
   additionalConfiguration: (prevConfig) =>

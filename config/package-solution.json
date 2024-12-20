@@ -11,7 +11,14 @@
       "termsOfUseUrl": "",
       "websiteUrl": "https://kbrcorp.sharepoint.com"
     },
-    "features": [],
+    "features": [
+      {
+        "description": "Provides an intuitive interface for managing SharePoint groups.",
+        "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
+        "title": "Group Mgmt Feature",
+        "version": "1.0.0.0"
+      }
+    ],
     "id": "16ef8ff4-0495-429b-9b3d-0a2c06009aad",
     "includeClientSideAssets": true,
     "isDomainIsolated": false,
