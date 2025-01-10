@@ -3,18 +3,18 @@ import {
   InputOnChangeData, TableCellLayout, TableColumnDefinition, TableColumnSizingOptions
 } from "@fluentui/react-components";
 import { SearchRegular } from "@fluentui/react-icons";
-import { ISiteUserInfo } from "@pnp/sp/site-users";
+import { ISiteGroupInfo } from "@pnp/sp/site-groups";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "rooks";
-import { ISiteGroupWithUsers } from "../../helpers/types";
 import { useBoundingRect } from "../../hooks";
+
 import styles from "./GroupList.module.scss";
 
 interface IGroupListProps {
-  groups: ISiteGroupWithUsers[];
-  groupSelected?: ISiteGroupWithUsers;
-  onSelectGroup?: (item: ISiteGroupWithUsers, index?: number, ev?: React.FocusEvent<HTMLElement>) => void;
+  groups: ISiteGroupInfo[];
+  groupSelected?: ISiteGroupInfo;
+  onSelectGroup?: (item: ISiteGroupInfo, index?: number, ev?: React.FocusEvent<HTMLElement>) => void;
 }
 
 const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): React.ReactElement =>
@@ -48,14 +48,14 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
     [bottomParent, refDataGrid, topDataGrid]
   );
   const columns = React.useMemo(
-    (): TableColumnDefinition<ISiteGroupWithUsers>[] => ([
-      createTableColumn<ISiteGroupWithUsers>({
+    (): TableColumnDefinition<ISiteGroupInfo>[] => ([
+      createTableColumn<ISiteGroupInfo>({
         columnId: "Id",
         compare: (left, right) => (left.Id - right.Id),
         renderHeaderCell: () => (t("columns.Id")),
         renderCell: (group) => (<TableCellLayout>{group.Id.toString()}</TableCellLayout>)
       }),
-      createTableColumn<ISiteGroupWithUsers>({
+      createTableColumn<ISiteGroupInfo>({
         columnId: "Title",
         compare: (left, right) => (left.Title.localeCompare(right.Title)),
         renderHeaderCell: () => (t("columns.Title")),
@@ -99,19 +99,19 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
           ? regexFilter.test(text)
           : !!~text.toLocaleLowerCase().indexOf(searchText.toLocaleLowerCase())
       );
-      const filterByIdTitle = ({ Id, Title }: ISiteGroupWithUsers): boolean =>
+      const filterByIdTitle = ({ Id, Title }: ISiteGroupInfo): boolean =>
         ((/^\d+$/.test(searchText)) ? (Id === parseInt(searchText)) : filterText(Title));
-      const filterByUsers = ({ Users }: ISiteGroupWithUsers): boolean =>
-      {
-        const filterByUser = ({ Email, LoginName, Title }: ISiteUserInfo): boolean =>
-          ([Email, LoginName, Title].some(filterText));
-        return Users.some(filterByUser);
-      };
-      let result = groups.filter(filterByIdTitle);
-      if (result.length === 0)
-      {
-        result = groups.filter(filterByUsers);
-      }
+      // const filterByUsers = ({ Users }: ISiteGroupInfo): boolean =>
+      // {
+      //   const filterByUser = ({ Email, LoginName, Title }: ISiteUserInfo): boolean =>
+      //     ([Email, LoginName, Title].some(filterText));
+      //   return Users.some(filterByUser);
+      // };
+      const result = groups.filter(filterByIdTitle);
+      // if (result.length === 0)
+      // {
+      //   result = groups.filter(filterByUsers);
+      // }
       return result;
     },
     [groups, regexFilter, searchText]
@@ -119,7 +119,7 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
   const onChange_search = (_: React.ChangeEvent<HTMLInputElement>, data: InputOnChangeData): void =>
     (setSearchTextDebounced(data.value));
   const onClick_row = React.useCallback(
-    (group: ISiteGroupWithUsers) => () => (onSelectGroup?.(group)),
+    (group: ISiteGroupInfo) => () => (onSelectGroup?.(group)),
     [onSelectGroup]
   );
   return (<section className={styles.container}>
@@ -152,9 +152,9 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
             )}
           </DataGridRow>
         </DataGridHeader>
-        <DataGridBody<ISiteGroupWithUsers> className={styles.datagridBody}>
+        <DataGridBody<ISiteGroupInfo> className={styles.datagridBody}>
           {({ item, rowId }) => (
-            <DataGridRow<ISiteGroupWithUsers> key={rowId} onClick={onClick_row(item)}>{
+            <DataGridRow<ISiteGroupInfo> key={rowId} onClick={onClick_row(item)}>{
               ({ renderCell }) => (<DataGridCell>{renderCell(item)}</DataGridCell>)
             }</DataGridRow>
           )}

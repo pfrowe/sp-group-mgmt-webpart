@@ -14,7 +14,7 @@
     "features": [
       {
         "description": "Provides an intuitive interface for managing SharePoint groups.",
-        "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
+        "id": "c30fbe16-8ffc-44fa-bb6b-e86d70df6576",
         "title": "Group Mgmt Feature",
         "version": "1.0.0.0"
       }
@@ -36,7 +36,7 @@
     "name": "group-mgmt",
     "skipFeatureDeployment": true,
     "title": "Group Mgmt",
-    "version": "1.0.0.0",
+    "version": "1.0.0.1",
     "webApiPermissionRequests": [
       {
         "resource": "Microsoft Graph",

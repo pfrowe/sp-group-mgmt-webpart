@@ -12,7 +12,7 @@
 
 .container {
   display: flex;
-  flex-basis: 30%;
+  flex: 1 1 auto;
   flex-direction: row;
   flex-wrap: wrap;
   gap: 1em;
@@ -64,6 +64,14 @@
   position: sticky;
 }
 
+.flexGrow {
+  flex: 1 1 0;
+}
+
+.flexStatic {
+  flex: 0 0 auto;
+}
+
 .fullWidth {
   width: 100%;
 }
@@ -77,11 +85,14 @@
   flex-basis: 45%;
   flex-direction: column;
   gap: 0;
-  height: 100%;
 }
 
 .noWrap {
   white-space: nowrap;
+}
+
+.overflowScroll {
+  overflow-y: scroll;
 }
 
 .search label {

@@ -1,10 +1,11 @@
 import { SPFI } from "@pnp/sp";
+import { ISiteGroupInfo } from "@pnp/sp/site-groups";
+import "@pnp/sp/sites";
 import { assign, createMachine, DoneInvokeEvent } from "xstate";
-import { ISiteGroupWithUsers } from "../../helpers/types";
 
 interface IPrimaryLayoutContext {
   data: {
-    groups: ISiteGroupWithUsers[];
+    groups: ISiteGroupInfo[];
   }
   show: {
     primary: boolean;
@@ -17,6 +18,16 @@ type IPrimaryLayoutEvent =
   | { type: "INIT", sp: SPFI }
   | { type: "RELOAD" }
 
+const readHierarchy = async ({ sp }: IPrimaryLayoutContext): Promise<void> =>
+{
+  /* Get the children and role assignments.
+   * await sp.site.rootWeb.expand("Lists/RoleAssignments,RoleAssignments,Webs")();
+   */
+  /* Get the information for the closest parent from which permissions are inherited.
+   * await sp.site.rootWeb.firstUniqueAncestorSecurableObject();
+   */
+};
+
 const machine = createMachine<IPrimaryLayoutContext, IPrimaryLayoutEvent>({
   context: {
     data: { groups: [] },
@@ -28,18 +39,25 @@ const machine = createMachine<IPrimaryLayoutContext, IPrimaryLayoutEvent>({
   predictableActionArguments: true,
   states: {
     loading: {
-      entry: [assign((context) => ({ ...context, data: { groups: [] }, show: { primary: false, spinner: true }}))],
-      invoke: {
-        src: async ({ sp }) => (await sp.web.siteGroups.expand("Users")()),
-        onDone: {
-          actions: assign(
-            (context, event: DoneInvokeEvent<ISiteGroupWithUsers[]>) => (
-              { ...context, data: { groups: event.data } }
-            )
-          ),
-          target: "ready"
+      entry: [assign((context) => ({
+        ...context,
+        data: { groups: [] as ISiteGroupInfo[] },
+        show: { primary: false, spinner: true }
+      }))],
+      invoke: [
+        {
+          src: async ({ sp }) => (await sp.web.siteGroups()),
+          onDone: {
+            actions: assign(
+              (context, event: DoneInvokeEvent<ISiteGroupInfo[]>) => ({ ...context, data: { groups: event.data } })
+            ),
+            target: "ready"
+          }
+        },
+        {
+          src: readHierarchy
         }
-      }
+      ]
     },
     ready: {
       entry: [assign((context) => ({ ...context, show: { primary: true, spinner: false }}))]

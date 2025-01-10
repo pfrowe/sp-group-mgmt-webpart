@@ -19,8 +19,7 @@
 
 .container {
   display: flex;
-  flex: 1 1 auto;
-  flex-basis: 70%;
+  flex: 1 1 70%;
   flex-direction: column;
   gap: 1em;
 }
@@ -34,6 +33,14 @@
   margin-right: 1em;
 }
 
+.flexGrow {
+  flex: 1 1 0;
+}
+
+.flexStatic {
+  flex: 0 0 auto;
+}
+
 .form {
   justify-content: flex-start;
 }
@@ -44,6 +51,7 @@
 
 .stack {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 1em;
 }

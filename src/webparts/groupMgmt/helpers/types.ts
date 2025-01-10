@@ -1,7 +1,6 @@
 import { BaseComponentContext } from "@microsoft/sp-component-base";
 import { SPHttpClient } from "@microsoft/sp-http";
 import { ISiteGroupInfo } from "@pnp/sp/site-groups/types";
-import { ISiteUserInfo } from "@pnp/sp/site-users/types";
 
 export interface IHashmap<T> { [key: string]: T }
 
@@ -43,10 +42,6 @@ export interface IPropertyPaneGroupFilterValue {
   Owner?: "current" | "currentAndGroups" | "specific";
   OwnerTitle?: IPeoplePickerGroupOrPerson[];
   Title?: string;
-}
-
-export interface ISiteGroupWithUsers extends ISiteGroupInfo {
-  Users: ISiteUserInfo[];
 }
 
 export interface ISiteGroupEditable extends ISiteGroupInfo {

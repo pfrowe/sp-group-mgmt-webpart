@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
   "alias": "GroupMgmt",
   "componentType": "WebPart",
-  "id": "e27a9fe1-16cf-4f4b-adb7-6adb4d2d6c00",
+  "id": "c30fbe16-8ffc-44fa-bb6b-e86d70df6576",
   "manifestVersion": 2,
   "preconfiguredEntries": [
     {

@@ -144,7 +144,7 @@ const MemberSection = ({ onChange }: IMemberSectionProps): React.ReactElement =>
   );
   return (<section className={styles.container}>
     <section className={styles.memberList}>
-      <section className={styles.search}>
+      <section className={[styles.flexStatic, styles.search].join(" ")}>
         <Input
           appearance="underline"
           className={styles.fullWidth}
@@ -153,7 +153,7 @@ const MemberSection = ({ onChange }: IMemberSectionProps): React.ReactElement =>
           placeholder={t("labels.Search")}
         />
       </section>
-      <section>
+      <section className={[styles.flexGrow, styles.overflowScroll].join(" ")}>
         <DataGrid
           className={styles.datagrid}
           columns={columns}
@@ -191,17 +191,17 @@ const MemberSection = ({ onChange }: IMemberSectionProps): React.ReactElement =>
             }}
           </DataGridBody>
         </DataGrid>
-        {(selected?.login !== "") && permissions.addMember
-          ? (
-            <div className={styles.buttons}>
-              <Button onClick={onClick_addMember}>
-                <PersonAddRegular className={styles.buttonIcon} />
-                {t("buttons.add")}
-              </Button>
-            </div>
-          ) : (<></>)
-        }
       </section>
+      {(selected?.login !== "") && permissions.addMember
+        ? (
+          <section className={[styles.buttons, styles.flexStatic].join(" ")}>
+            <Button onClick={onClick_addMember}>
+              <PersonAddRegular className={styles.buttonIcon} />
+              {t("buttons.add")}
+            </Button>
+          </section>
+        ) : (<></>)
+      }
     </section>
     {(selected?.login === "")
       ? (permissions.addMember ? (<AddMemberForm onAddMembers={onSubmit_addMembers} />) : (<></>))

@@ -14,7 +14,7 @@
 }
 
 .memberImage {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   flex-basis: 33%;
 }
@@ -43,7 +43,7 @@
   display: flex;
   flex-basis: 67%;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .remove {

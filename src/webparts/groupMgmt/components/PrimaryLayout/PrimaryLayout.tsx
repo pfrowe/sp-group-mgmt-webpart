@@ -2,6 +2,7 @@ import * as React from "react";
 import { FluentProvider } from "@fluentui/react-components";
 import { PrincipalType } from "@pnp/sp";
 import "@pnp/sp/webs";
+import { ISiteGroupInfo } from "@pnp/sp/site-groups";
 import "@pnp/sp/site-groups/web";
 import { useMachine } from "@xstate/react";
 import machine from "./PrimaryLayout.machine";
@@ -11,7 +12,6 @@ import LanguagePicker from "../LanguagePicker";
 import SolarSystemSpinner from "../SolarSystemSpinner";
 import { default as ThemePicker } from "../ThemePicker/ThemePicker";
 import { useAppContext } from "../../contexts/AppContext";
-import { ISiteGroupWithUsers } from "../../helpers/types";
 import { useBoundingRect, useGroupFilter } from "../../hooks";
 
 import styles from "./PrimaryLayout.module.scss";
@@ -31,12 +31,12 @@ const PrimaryLayout = (): React.ReactElement =>
     },
     [domElement]
   );
-  const { height } = useBoundingRect(parentElement ?? domElement);
-  const [groupSelected, setGroupSelected] = React.useState<ISiteGroupWithUsers>(null);
+  const { top } = useBoundingRect(domElement ?? parentElement);
+  const [groupSelected, setGroupSelected] = React.useState<ISiteGroupInfo>(null);
   const onCreate = React.useCallback(
     (): void =>
     {
-      const newGroup: ISiteGroupWithUsers = {
+      const newGroup: ISiteGroupInfo = {
         AllowMembersEditMembership: undefined,
         AllowRequestToJoinLeave: undefined,
         AutoAcceptRequestToJoinLeave: undefined,
@@ -48,8 +48,7 @@ const PrimaryLayout = (): React.ReactElement =>
         OwnerTitle: pageContext.user.displayName,
         PrincipalType: PrincipalType.SharePointGroup,
         RequestToJoinLeaveEmailSetting: undefined,
-        Title: "",
-        Users: []
+        Title: ""
       };
       setGroupSelected(newGroup);
     },
@@ -57,6 +56,7 @@ const PrimaryLayout = (): React.ReactElement =>
   );
   const refresh = React.useCallback((): void => (send("RELOAD") && undefined), [send]);
   const refMain = React.useRef<HTMLElement>(null);
+  const height = React.useMemo(() => (window.innerHeight - top), [top]);
   React.useEffect(
     () =>
     {

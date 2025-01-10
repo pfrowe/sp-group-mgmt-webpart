@@ -25,6 +25,7 @@
     }
   },
   "error": {
+    "cannotViewMembership": "You do not have the necessary permission to view or edit the membership of this group.",
     "missingAutoAccept": "Specify whether requests to join or leave are automatically accepted.",
     "missingEditMembership": "Identify who is allowed to edit group membership.",
     "missingJoinLeave": "Specify whether people can request to join or leave the group.",
@@ -46,6 +47,10 @@
     },
     "RequestToJoinLeaveEmailSetting": "What email address should receive membership requests?",
     "Title": "Title"
+  },
+  "permissions": {
+    "open": "Explore Permissions",
+    "title": "Group Permissions"
   },
   "placeholder": "Select a group on the left to view its information here.",
   "title": {

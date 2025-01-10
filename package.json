@@ -1,6 +1,6 @@
 {
   "name": "group-mgmt",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "description": "Manage SharePoint groups using an intuitive interface.",
   "main": "./src/webparts/groupMgmt/GroupMgmt.ts",
   "directories": {

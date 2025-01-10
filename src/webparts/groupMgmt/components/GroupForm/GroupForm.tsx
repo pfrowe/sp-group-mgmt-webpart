@@ -1,6 +1,6 @@
 import { ArrowUndoRegular, DeleteRegular, PeopleTeamAddRegular, SaveRegular } from "@fluentui/react-icons";
 import { Button, MessageBar, MessageBarGroup } from "@fluentui/react-components";
-import { ISiteUserInfo } from "@pnp/sp/site-users/types";
+import { ISiteGroupInfo } from "@pnp/sp/site-groups";
 import { useMachine } from "@xstate/react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -8,15 +8,17 @@ import { createMachine } from "xstate";
 import FormTitle from "./FormTitle";
 import FormFields from "./FormFields";
 import defMachine from "./GroupForm.machine";
-import styles from "./GroupForm.module.scss";
-import MemberSection from "./MemberSection";
-import { AppContext, GroupFormContext } from "../../contexts";
-import { IGroupMember, IHashmap, ISiteGroupEditable, ISiteGroupWithUsers } from "../../helpers/types";
-import ConfirmModal from "../ConfirmModal";
 import GroupWriter, { IGroupWriterHandle } from "./GroupWriter";
+import MemberSection from "./MemberSection";
+// import PermissionsExplorer from "./PermissionsExplorer";
+import ConfirmModal from "../ConfirmModal";
+import { AppContext, GroupFormContext } from "../../contexts";
+import { ISiteGroupEditable } from "../../helpers/types";
+
+import styles from "./GroupForm.module.scss";
 
 interface IGroupFormProps {
-  group?: ISiteGroupWithUsers;
+  group?: ISiteGroupInfo;
   onCreate?: () => void;
   refresh?: () => void;
 }
@@ -28,43 +30,29 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
   const [{ context }, send] = useMachine(machine);
   const refWriter = React.useRef<IGroupWriterHandle>(null);
   const { t } = useTranslation("groupForm");
-  React.useEffect(() => (send({ type: "INIT_SP", sp }) && undefined), [send, sp]);
-  const members = React.useMemo(
-    () =>
-    {
-      const mapUserToMember = (user: ISiteUserInfo): IGroupMember =>
-      {
-        const getImageUrl = (email: string): string =>
-        {
-          const webUrl = contextWebpart.pageContext.web.absoluteUrl;
-          return `${webUrl}/_layouts/15/userphoto.aspx?size=S&accountname=${encodeURIComponent(email)}`;    
-        };
-        return ({
-          __flags: { create: false, delete: false },
-          description: user.Title,
-          email: user.Email,
-          fullName: user.Title,
-          id: user.Id,
-          imageUrl: getImageUrl(user.Email),
-          login: user.LoginName
-        });
-      };
-      return (group?.Users ?? []).map(mapUserToMember);
-    },
-    [contextWebpart, group]
+  React.useEffect(
+    () => (send({ type: "INIT_SP", context: contextWebpart, sp }) && undefined),
+    [contextWebpart, send, sp]
   );
-  const mergeValues = (oldValue: ISiteGroupEditable, newValue: Partial<ISiteGroupEditable>|null): ISiteGroupEditable =>
-    ((newValue != null) ? { ...oldValue, ...newValue } : { ...group, Members: members, Owner: null });
+  const mergeValues =
+    (oldValue: ISiteGroupEditable, newValue: Partial<ISiteGroupEditable>|null): ISiteGroupEditable => (
+      (newValue != null)
+        ? { ...oldValue, ...newValue }
+        : { ...context.group.Info, Members: context.group.Members, Owner: context.group.Owner }
+    );
   const [editingValue, onChange] = React.useReducer(mergeValues, { ...group, Members: [], Owner: null });
-  const [errors, setErrors] = React.useState< IHashmap<string> >({});
+  const [errors, setErrors] = React.useState< Record<string, string> >({});
   const errorMessages = React.useMemo(
     () =>
     {
       const renderMessage = ([key, message]: string[]): React.ReactElement =>
         (<MessageBar intent="error" key={`message__${key}`}>{message}</MessageBar>);
       return (Object.keys(errors).length
-        ? <MessageBarGroup>{Object.entries(errors).map(renderMessage)}</MessageBarGroup>
-        : (<></>)
+        ? (
+          <section className={styles.flexStatic}>
+            <MessageBarGroup>{Object.entries(errors).map(renderMessage)}</MessageBarGroup>
+          </section>
+        ) : (<></>)
       );
     },
     [errors]
@@ -74,18 +62,28 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     {
       if (group?.Id != null)
       {
-        onChange({ ...group, Members: members });
-        send({ type: "LOAD_GROUP" });
+        send({ type: "LOAD_GROUP", group });
         setErrors({});
       }
     },
-    [group, members, onChange, send, setErrors]
+    [group, send, setErrors]
   );
+  const handleLoadedEvent = React.useCallback(
+    () =>
+    {
+      const onLoaded = (event: Event): void =>
+      {
+        const { Info, Members, Owner } = (event as CustomEvent).detail.group;
+        onChange({ ...Info, Members, Owner });
+      };
+      window.document.addEventListener("groupForm.loaded", onLoaded);
+      return (() => (window.document.removeEventListener("groupForm.loaded", onLoaded)));
+    },
+    [onChange]
+  );
+  React.useEffect(handleLoadedEvent, [handleLoadedEvent]);
   const [timestamp, resetTimestamp] = React.useReducer(() => (new Date().valueOf()), new Date().valueOf());
-  const onClick_save = React.useCallback(
-    () => (refWriter.current?.saveGroup?.()),
-    [refWriter]
-  );
+  const onClick_save = React.useCallback(() => (refWriter.current?.saveGroup?.()), [refWriter]);
   const onClick_undo = React.useCallback(
     () =>
     {
@@ -95,13 +93,7 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     [onChange, resetTimestamp]
   );
   const onClose_deleteModal = React.useCallback(
-    (response: boolean) =>
-    {
-      if (response === true)
-      {
-        sp.web.siteGroups.removeById(group?.Id).then(refresh);
-      }
-    },
+    (response: boolean) => ((response === true) && sp.web.siteGroups.removeById(group?.Id).then(refresh)),
     [group, refresh, sp]
   );
   return (
@@ -125,10 +117,15 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
             <FormTitle group={group} />
             {errorMessages}
             <section className={styles.stack}>
-              <FormFields key={`formFields--${timestamp}`} />
-              <MemberSection key={`memberSection--${timestamp}`} onChange={onChange} />
+              <section className={styles.flexStatic}><FormFields key={`formFields--${timestamp}`} /></section>
+              { context.show.members
+                ? (<MemberSection key={`memberSection--${timestamp}`} onChange={onChange} />)
+                : (<MessageBar intent="error">{t("error.cannotViewMembership")}</MessageBar>)
+              }
+              
             </section>
-            <div className={styles.buttons}>
+            <div className={[styles.buttons, styles.flexStatic].join(" ")}>
+              {/* <PermissionsExplorer /> */}
               { permissions.deleteGroup
                 ? (
                   <ConfirmModal
