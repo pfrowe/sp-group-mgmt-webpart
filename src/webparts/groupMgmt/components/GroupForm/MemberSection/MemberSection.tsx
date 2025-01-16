@@ -153,7 +153,7 @@ const MemberSection = ({ onChange }: IMemberSectionProps): React.ReactElement =>
           placeholder={t("labels.Search")}
         />
       </section>
-      <section className={[styles.flexGrow, styles.overflowScroll].join(" ")}>
+      <section className={[styles.flexGrow].join(" ")}>
         <DataGrid
           className={styles.datagrid}
           columns={columns}
