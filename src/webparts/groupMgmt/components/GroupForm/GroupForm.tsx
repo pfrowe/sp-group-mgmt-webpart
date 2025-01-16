@@ -42,6 +42,7 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     );
   const [editingValue, onChange] = React.useReducer(mergeValues, { ...group, Members: [], Owner: null });
   const [errors, setErrors] = React.useState< Record<string, string> >({});
+  const [timestamp, resetTimestamp] = React.useReducer(() => (new Date().valueOf()), new Date().valueOf());
   const errorMessages = React.useMemo(
     () =>
     {
@@ -62,6 +63,7 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     {
       if (group?.Id != null)
       {
+        resetTimestamp();
         send({ type: "LOAD_GROUP", group });
         setErrors({});
       }
@@ -82,7 +84,6 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     [onChange]
   );
   React.useEffect(handleLoadedEvent, [handleLoadedEvent]);
-  const [timestamp, resetTimestamp] = React.useReducer(() => (new Date().valueOf()), new Date().valueOf());
   const onClick_save = React.useCallback(() => (refWriter.current?.saveGroup?.()), [refWriter]);
   const onClick_undo = React.useCallback(
     () =>
