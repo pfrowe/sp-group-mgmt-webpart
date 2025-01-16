@@ -82,7 +82,12 @@ const PrimaryLayout = (): React.ReactElement =>
         {context.show.spinner ? <SolarSystemSpinner height={height} /> : (<></>)}
         {context.show.primary
           ? (<section className={styles.container}>
-            <GroupList groups={groupsFiltered} groupSelected={groupSelected} onSelectGroup={setGroupSelected} />
+            <GroupList
+              groups={groupsFiltered}
+              groupSelected={groupSelected}
+              onSelectGroup={setGroupSelected}
+              users={context.data.users}
+            />
             <GroupForm group={groupSelected} onCreate={onCreate} refresh={refresh} />
           </section>)
           : (<></>)

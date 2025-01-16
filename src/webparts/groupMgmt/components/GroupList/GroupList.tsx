@@ -4,6 +4,7 @@ import {
 } from "@fluentui/react-components";
 import { SearchRegular } from "@fluentui/react-icons";
 import { ISiteGroupInfo } from "@pnp/sp/site-groups";
+import { ISiteUserInfo } from "@pnp/sp/site-users";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "rooks";
@@ -11,13 +12,18 @@ import { useBoundingRect } from "../../hooks";
 
 import styles from "./GroupList.module.scss";
 
+interface ISiteUserInfoWithGroups extends ISiteUserInfo {
+  Groups?: ISiteGroupInfo[];
+}
+
 interface IGroupListProps {
   groups: ISiteGroupInfo[];
   groupSelected?: ISiteGroupInfo;
   onSelectGroup?: (item: ISiteGroupInfo, index?: number, ev?: React.FocusEvent<HTMLElement>) => void;
+  users: ISiteUserInfoWithGroups[];
 }
 
-const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): React.ReactElement =>
+const GroupList = ({ groups, groupSelected, onSelectGroup, users }: IGroupListProps): React.ReactElement =>
 {
   const [searchText, setSearchText] = React.useState("");
   const setSearchTextDebounced = useDebounce(setSearchText, 500);
@@ -101,20 +107,25 @@ const GroupList = ({ groups, groupSelected, onSelectGroup }: IGroupListProps): R
       );
       const filterByIdTitle = ({ Id, Title }: ISiteGroupInfo): boolean =>
         ((/^\d+$/.test(searchText)) ? (Id === parseInt(searchText)) : filterText(Title));
-      // const filterByUsers = ({ Users }: ISiteGroupInfo): boolean =>
-      // {
-      //   const filterByUser = ({ Email, LoginName, Title }: ISiteUserInfo): boolean =>
-      //     ([Email, LoginName, Title].some(filterText));
-      //   return Users.some(filterByUser);
-      // };
-      const result = groups.filter(filterByIdTitle);
-      // if (result.length === 0)
-      // {
-      //   result = groups.filter(filterByUsers);
-      // }
+      const filterByUsers = ({ Id }: ISiteGroupInfo): boolean =>
+      {
+        const filterByGroup = ({ Groups }: ISiteUserInfoWithGroups): boolean =>
+        {
+          const mapId = ({ Id }: ISiteGroupInfo): number => (Id);
+          return !!~Groups.map(mapId).indexOf(Id);
+        };
+        const filterByUser = ({ Email, LoginName, Title }: ISiteUserInfo): boolean =>
+          ([Email, LoginName, Title].some(filterText));
+        return users.filter(filterByUser).some(filterByGroup);
+      };
+      let result = groups.filter(filterByIdTitle);
+      if (result.length === 0)
+      {
+        result = groups.filter(filterByUsers);
+      }
       return result;
     },
-    [groups, regexFilter, searchText]
+    [groups, regexFilter, searchText, users]
   );
   const onChange_search = (_: React.ChangeEvent<HTMLInputElement>, data: InputOnChangeData): void =>
     (setSearchTextDebounced(data.value));
