@@ -40,7 +40,7 @@ const defMachine: MachineConfig<IGroupWriterContext, any, GroupWriterEvent> = { 
       on: { IDLE: "idle" }
     },
     idle: {
-      entry: [assign((context) => ({ ...context, icon: (<></>), message: null, showDialog: false }))],
+      entry: [assign((context) => ({ ...context, icon: (<></>), message: "", showDialog: false }))],
       on: { WRITE: "processing" }
     },
     processing: {
@@ -68,7 +68,8 @@ const defMachine: MachineConfig<IGroupWriterContext, any, GroupWriterEvent> = { 
       )],
       after: {
         5000: "idle"
-      }
+      },
+      on: { IDLE: "idle" }
     }
   }
 };

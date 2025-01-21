@@ -84,7 +84,20 @@ const GroupForm = ({ group, onCreate, refresh }: IGroupFormProps): React.ReactEl
     [onChange]
   );
   React.useEffect(handleLoadedEvent, [handleLoadedEvent]);
-  const onClick_save = React.useCallback(() => (refWriter.current?.saveGroup?.()), [refWriter]);
+  const onClick_save = React.useCallback(
+    async () =>
+    {
+      const refreshGroup = (groupUpdated: ISiteGroupEditable): void =>
+        (send({ type: "LOAD_GROUP", group: groupUpdated }) && undefined);
+      const groupUpdated = await refWriter.current?.saveGroup?.();
+      if (groupUpdated)
+      {
+        refreshGroup(groupUpdated);
+        resetTimestamp();
+      }
+    },
+    [refWriter, resetTimestamp, send]
+  );
   const onClick_undo = React.useCallback(
     () =>
     {

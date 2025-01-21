@@ -13,7 +13,7 @@ import { IGroupMember, IGroupMemberFlags, ISiteGroupEditable } from "../../../he
 import { useAppContext } from "../../../contexts/AppContext";
 
 export interface IGroupWriterHandle {
-  saveGroup: () => Promise<void|ISiteGroupEditable>;
+  saveGroup: () => Promise<ISiteGroupEditable>;
 }
 
 interface IGroupWriterProps {
@@ -33,11 +33,11 @@ const GroupWriter = React.forwardRef(
     const { t } = useTranslation("writer");
     const onClick_dismiss = (): void => (send({ type: "IDLE" }) && undefined);
     const saveGroup = React.useCallback(
-      async (): Promise<void|ISiteGroupEditable> =>
+      async (): Promise<ISiteGroupEditable> =>
       {
         const forwardResult = (result: ISiteGroupEditable) => () => (result);
         const onUpdate_done = (): void => (send({ type: "SUCCEEDED" }) && undefined);
-        const onUpdate_fail = ({ message }: Error): void => (send({ type: "FAILED", message }) && undefined);
+        const onUpdate_fail = ({ message }: Error): ISiteGroupEditable => (send({ type: "FAILED", message }) && undefined);
         const updateMembership = ({ Id, Members }: ISiteGroupEditable) => () =>
         {
           const filterByFlag = (flagName: keyof IGroupMemberFlags) => (member: IGroupMember): boolean =>
@@ -110,11 +110,11 @@ const GroupWriter = React.forwardRef(
             }
           )).json();
         };
-        const writeGroup = async (): Promise<ISiteGroupEditable|void> =>
+        const writeGroup = async (): Promise<ISiteGroupEditable> =>
         {
           const forwardRequest = (data: ISiteGroupInfo): ISiteGroupEditable =>
             ({ ...group, ...data, OwnerTitle: group.OwnerTitle });
-          const writeGroup_fail = (response: ISharePointErrorResponse): void =>
+          const writeGroup_fail = (response: ISharePointErrorResponse): ISiteGroupEditable =>
           {
             const error = JSON.parse(response.message.substr(response.message.indexOf("{")))?.["odata.error"] || {};
             throw new Error(error.message.value);
