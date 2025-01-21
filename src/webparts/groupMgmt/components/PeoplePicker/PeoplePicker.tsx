@@ -51,7 +51,7 @@ const PeoplePicker = ({ disabled, ...props }: IPeoplePickerProps): React.ReactEl
       const getUserHash = (key: keyof ISiteUserInfo) => (users: ISiteUserInfo[]) =>
       {
         const reduceUserHash = (result: IHashmap<ISiteUserInfo>, user: ISiteUserInfo): IHashmap<ISiteUserInfo> =>
-          ({ ...result, [user[key].toString()]: user});
+          ({ ...result, [user[key].toString().toLocaleLowerCase()]: user});
         return users.reduce(reduceUserHash, {});
       };
       sp.web.siteUsers().then(getUserHash("Email")).then(setHashUsers);
@@ -108,19 +108,20 @@ const PeoplePicker = ({ disabled, ...props }: IPeoplePickerProps): React.ReactEl
       else if (newLogins.length > oldLogins.length)
       {
         indexValue = people.map(mapLogin).indexOf(data.value);
+        const siteUser = hashUsers[people[indexValue].email.toLocaleLowerCase()];
         if (props.multiSelect)
         {
-          newValue.push(people[indexValue]);
+          newValue.push({ ...people[indexValue], login: siteUser?.LoginName });
         }
         else
         {
-          newValue.splice(0, newValue.length, people[indexValue]);
+          newValue.splice(0, newValue.length, { ...people[indexValue], login: siteUser?.LoginName });
         }
       }
       props.onChange?.(newValue);
       return newValue;
     },
-    [mapLogin, people, props]
+    [hashUsers, mapLogin, people, props]
   );
   const [selectedPeople, updateSelection] = React.useReducer(reduceSelected, props.initialData ?? []);
   const selectedLogins = React.useMemo(() => (selectedPeople.map(mapLogin)), [mapLogin, selectedPeople]);
@@ -151,7 +152,10 @@ const PeoplePicker = ({ disabled, ...props }: IPeoplePickerProps): React.ReactEl
         const mapResult = (searchResult: IPeoplePickerGroupOrPersonWithEntityData): IPeoplePickerGroupOrPersonWithEntityData => (
           (searchResult.entityData.SPGroupID != null)
             ? searchResult
-            : { ...searchResult, entityData: { SPUserID: hashUsers[searchResult.email].Id.toString() } }
+            : {
+              ...searchResult,
+              entityData: { SPUserID: hashUsers[searchResult.email.toLocaleLowerCase()].Id.toString() }
+            }
         );
         saveSearchResults({ [searchText]: results.map(mapResult) });
         return results.map(mapPersona);
