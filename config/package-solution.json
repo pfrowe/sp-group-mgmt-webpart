@@ -36,7 +36,7 @@
     "name": "group-mgmt",
     "skipFeatureDeployment": true,
     "title": "Group Mgmt",
-    "version": "1.0.0.2",
+    "version": "1.0.0.3",
     "webApiPermissionRequests": [
       {
         "resource": "Microsoft Graph",
